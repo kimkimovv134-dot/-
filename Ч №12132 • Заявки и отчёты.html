@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медицинская Рота — В/Ч №12132 • Заявки и отчёты</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Cousine:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14170f;
+    --panel:#1e2418;
+    --panel2:#262d1e;
+    --olive:#8a9a5b;
+    --olive-bright:#a8c060;
+    --sand:#c9c39a;
+    --text:#d8d4c2;
+    --accent:#e0b13e;
+    --danger:#c05b4d;
+    --border:#3a4230;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 14px),
+      radial-gradient(ellipse at 50% -10%, #2a3320 0%, var(--bg) 60%);
+    min-height:100vh;
+    color:var(--text);
+    font-family:'PT Sans',sans-serif;
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+
+  /* ===== ШАПКА ===== */
+  .crest{
+    width:84px;height:84px;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    border:3px double var(--olive);border-radius:50%;
+    background:radial-gradient(circle,#2c3521 0%,#1b2114 80%);
+    font-size:38px;
+    box-shadow:0 0 0 6px rgba(138,154,91,.12), 0 8px 24px rgba(0,0,0,.5);
+  }
+  h1{
+    font-family:'Russo One',sans-serif;
+    text-align:center;
+    color:var(--sand);
+    letter-spacing:3px;
+    font-size:26px;
+    text-transform:uppercase;
+    text-shadow:0 2px 0 #000;
+  }
+  h1 span{color:var(--olive-bright)}
+  .subtitle{
+    text-align:center;
+    font-family:'Cousine',monospace;
+    color:var(--olive);
+    letter-spacing:2px;
+    font-size:13px;
+    margin-top:6px;
+  }
+  .stamp-line{
+    display:flex;align-items:center;gap:14px;
+    margin:18px auto 20px;max-width:720px;
+  }
+  .stamp-line::before,.stamp-line::after{
+    content:'';flex:1;height:2px;
+    background:linear-gradient(90deg,transparent,var(--olive));
+  }
+  .stamp-line::after{background:linear-gradient(90deg,var(--olive),transparent)}
+  .stamp-line span{
+    font-family:'Cousine',monospace;font-size:12px;
+    color:var(--sand);letter-spacing:4px;white-space:nowrap;
+    border:1px solid var(--border);padding:5px 14px;
+    background:var(--panel);
+  }
+
+  /* ===== ВКЛАДКИ ===== */
+  .tabs{
+    display:flex;gap:10px;justify-content:center;
+    margin:0 0 26px;flex-wrap:wrap;
+  }
+  .tab{
+    font-family:'Russo One',sans-serif;
+    font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    padding:12px 26px;cursor:pointer;
+    color:var(--sand);
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:3px;
+    transition:all .2s;
+  }
+  .tab:hover{border-color:var(--olive);color:var(--olive-bright)}
+  .tab.active{
+    background:linear-gradient(180deg,#5c6b3c,#3e4a28);
+    color:#f0eeda;
+    border-color:var(--olive);
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+
+  /* ===== КАРТОЧКИ ===== */
+  .panel{
+    background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--border);
+    border-left:4px solid var(--olive);
+    padding:22px 24px;
+    margin-bottom:22px;
+    box-shadow:0 6px 22px rgba(0,0,0,.45);
+    position:relative;
+  }
+  .panel h2{
+    font-family:'Russo One',sans-serif;
+    font-size:15px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--olive-bright);
+    margin-bottom:16px;
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--border);
+    display:flex;align-items:center;gap:10px;
+  }
+  .panel h2 .num{
+    font-family:'Cousine',monospace;
+    background:var(--olive);color:#14170f;
+    width:26px;height:26px;min-width:26px;border-radius:3px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;
+  }
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .grid .full{grid-column:1 / -1}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  label{
+    display:block;font-family:'Cousine',monospace;
+    font-size:12px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--sand);margin-bottom:6px;
+  }
+  input,textarea,select{
+    width:100%;
+    background:#12150e;
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:11px 13px;
+    font-family:'Cousine',monospace;
+    font-size:14px;
+    border-radius:2px;
+    outline:none;
+    transition:border .2s, box-shadow .2s;
+  }
+  select option{background:#12150e;color:var(--text)}
+  input:focus,textarea:focus,select:focus{
+    border-color:var(--olive);
+    box-shadow:0 0 0 3px rgba(138,154,91,.18);
+  }
+  textarea{resize:vertical;min-height:64px;line-height:1.5}
+  .hint{font-size:12px;color:#8a8f7a;margin-top:5px;font-style:italic}
+
+  /* ===== ЗАДАНИЯ ===== */
+  .task{
+    background:#12150e;
+    border:1px solid var(--border);
+    border-left:4px solid var(--olive);
+    padding:14px 16px;
+    margin-bottom:14px;
+    border-radius:2px;
+  }
+  .task .task-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  }
+  .task .task-num{
+    font-family:'Cousine',monospace;font-weight:700;
+    background:var(--olive);color:#14170f;
+    min-width:28px;height:28px;border-radius:3px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;
+  }
+  .task .task-head .tn-title{
+    font-family:'Cousine',monospace;font-size:12px;
+    letter-spacing:1px;text-transform:uppercase;color:var(--sand);
+    flex:1;
+  }
+  .task .task-del{
+    font-family:'Cousine',monospace;font-size:12px;
+    background:#2a1c18;color:var(--danger);
+    border:1px solid #4d332c;
+    padding:4px 12px;border-radius:3px;cursor:pointer;
+    transition:all .2s;
+  }
+  .task .task-del:hover{background:#3d2620;border-color:var(--danger)}
+  .task .row2{display:grid;grid-template-columns:110px 1fr;gap:12px}
+  @media(max-width:640px){.task .row2{grid-template-columns:1fr}}
+  .task textarea{min-height:56px}
+
+  .add-task{
+    font-family:'Russo One',sans-serif;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    background:transparent;color:var(--olive-bright);
+    border:1px dashed var(--olive);
+    padding:10px 24px;border-radius:3px;cursor:pointer;
+    width:100%;
+    transition:all .2s;
+  }
+  .add-task:hover{background:rgba(138,154,91,.12)}
+
+  /* сводка */
+  .summary{
+    background:#12150e;
+    border:1px solid var(--border);
+    border-left:4px solid var(--accent);
+    padding:16px 18px;
+    font-family:'Cousine',monospace;
+    font-size:15px;
+    color:var(--sand);
+    letter-spacing:.5px;
+  }
+  .summary .val{color:var(--accent);font-weight:700}
+  .summary.good .val{color:var(--olive-bright)}
+  .summary.bad .val{color:var(--danger)}
+
+  /* обязательство */
+  .oath{
+    background:#12150e;
+    border:1px solid var(--border);
+    border-left:4px solid var(--accent);
+    padding:16px 18px;
+    font-size:13.5px;line-height:1.75;
+    color:var(--text);
+    margin-bottom:12px;
+  }
+  .oath b{color:var(--accent)}
+  .check-row{
+    display:flex;align-items:flex-start;gap:12px;
+    cursor:pointer;padding:10px 4px;
+    font-size:14px;
+  }
+  .check-row input{width:20px;height:20px;min-width:20px;accent-color:var(--olive);margin-top:1px;cursor:pointer}
+  .check-row span b{color:var(--olive-bright)}
+
+  /* предпросмотр */
+  .preview{
+    background:#12150e;border:1px solid var(--border);
+    padding:18px 20px;font-family:'Cousine',monospace;
+    font-size:13px;line-height:1.8;white-space:pre-wrap;
+    max-height:340px;overflow-y:auto;color:var(--sand);
+  }
+  .preview .tag{color:var(--olive-bright);font-weight:700}
+
+  /* кнопки */
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  button.main, button.secondary, button.mini{
+    font-family:'Russo One',sans-serif;
+    text-transform:uppercase;
+    cursor:pointer;border-radius:3px;
+    transition:transform .1s, box-shadow .1s, filter .2s;
+  }
+  button.main{
+    font-size:16px;letter-spacing:3px;
+    background:linear-gradient(180deg,#5c6b3c,#3e4a28);
+    color:#f0eeda;
+    border:1px solid #6d7d4a;
+    border-top-color:#8a9a5b;
+    padding:16px 46px;
+    box-shadow:0 5px 0 #232b17, 0 8px 18px rgba(0,0,0,.5);
+  }
+  button.secondary{
+    font-size:13px;letter-spacing:2px;
+    background:linear-gradient(180deg,#2f3722,#232b17);
+    color:var(--sand);
+    border:1px solid var(--border);
+    padding:12px 26px;
+    box-shadow:0 3px 0 #14170f;
+  }
+  button.mini{
+    font-size:11px;letter-spacing:1px;
+    background:transparent;color:var(--sand);
+    border:1px dashed var(--border);
+    padding:7px 16px;
+  }
+  button:hover{filter:brightness(1.12)}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #14170f !important}
+  button:disabled{filter:grayscale(.7) brightness(.7);cursor:not-allowed}
+
+  .status{margin-top:16px;font-family:'Cousine',monospace;font-size:14px;min-height:20px;text-align:center}
+  .status.ok{color:var(--olive-bright)}
+  .status.err{color:var(--danger)}
+
+  .tabpane{display:none}
+  .tabpane.active{display:block;animation:fadeIn .25s}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .footer{
+    text-align:center;margin-top:34px;
+    font-family:'Cousine',monospace;font-size:11px;
+    color:#6b7159;letter-spacing:2px;
+  }
+  .footer::before{content:'━━━━━━━━━━━━━━━━━━━━━━━━━━━━';display:block;margin-bottom:8px;opacity:.4}
+
+  /* ===== ЗАПРОСЫ НА ОБУЧЕНИЕ ===== */
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{
+    font-family:'Russo One',sans-serif;
+    font-size:12px;letter-spacing:1px;text-transform:uppercase;
+    padding:11px 18px;cursor:pointer;
+    color:var(--sand);background:var(--panel);
+    border:1px solid var(--border);border-radius:3px;
+    transition:all .2s;
+  }
+  .chip:hover{border-color:var(--olive);color:var(--olive-bright)}
+  .chip.active{
+    background:linear-gradient(180deg,#5c6b3c,#3e4a28);
+    color:#f0eeda;border-color:var(--olive);
+    box-shadow:0 3px 10px rgba(0,0,0,.4);
+  }
+  .notice{
+    background:#171c0f;
+    border:1px solid #5c5322;
+    border-left:4px solid var(--accent);
+    padding:16px 20px;margin-bottom:22px;
+    font-size:13.5px;line-height:1.8;color:var(--text);
+    box-shadow:0 6px 22px rgba(0,0,0,.45);
+  }
+  .notice b{color:var(--accent)}
+  .notice .nt-title{
+    font-family:'Russo One',sans-serif;letter-spacing:2px;
+    text-transform:uppercase;font-size:13px;color:var(--accent);margin-bottom:8px;
+  }
+  .pillrow{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    background:#12150e;border:1px solid var(--border);
+    padding:9px 16px;border-radius:3px;font-family:'Cousine',monospace;
+    font-size:13px;color:var(--sand);transition:all .2s;
+  }
+  .pill input{width:16px;height:16px;accent-color:var(--olive);cursor:pointer}
+  .pill:has(input:checked){border-color:var(--olive);background:rgba(138,154,91,.14);color:var(--olive-bright)}
+  .roles-line{
+    margin-top:14px;padding:10px 14px;
+    background:#12150e;border:1px dashed var(--border);
+    font-family:'Cousine',monospace;font-size:12.5px;color:var(--sand);
+    line-height:1.7;
+  }
+  .roles-line b{color:var(--olive-bright)}
+
+  /* ===== КНОПКА ЗАЯВКИ В ПОДРАЗДЕЛЕНИЕ ===== */
+  .submit-zone{margin-top:24px}
+  #btn{
+    position:relative;overflow:hidden;
+    font-family:'Russo One',sans-serif;font-size:16px;letter-spacing:3px;text-transform:uppercase;
+    color:#f5f3df;cursor:pointer;border-radius:4px;
+    padding:17px 54px;
+    background:linear-gradient(180deg,#7c8f4e 0%,#5c6b3c 45%,#3e4a28 100%);
+    border:1px solid #94a55e;border-top-color:#b7c67e;
+    box-shadow:0 5px 0 #232b17, 0 10px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .12s, box-shadow .12s, filter .25s;
+  }
+  #btn::before{
+    content:'';position:absolute;top:0;left:-75%;width:55%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.3),transparent);
+    transform:skewX(-20deg);transition:left .55s ease;pointer-events:none;
+  }
+  #btn:hover{filter:brightness(1.12) saturate(1.06);
+    box-shadow:0 5px 0 #232b17, 0 12px 32px rgba(138,154,91,.38), inset 0 1px 0 rgba(255,255,255,.28)}
+  #btn:hover::before{left:135%}
+  #btn:active{transform:translateY(4px);
+    box-shadow:0 1px 0 #232b17, 0 3px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)}
+
+  /* ===== ВХОД ЧЕРЕЗ DISCORD ===== */
+  .discord-auth{display:flex;justify-content:center;margin:20px 0 2px}
+  .dc-btn{
+    display:inline-flex;align-items:center;gap:11px;
+    font-family:'Russo One',sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+    color:#fff;cursor:pointer;border:none;border-radius:6px;
+    padding:13px 28px;
+    background:linear-gradient(180deg,#6773f5,#5865F2 55%,#4752c4);
+    box-shadow:0 4px 0 #2c3494, 0 8px 20px rgba(88,101,242,.35);
+    transition:transform .12s, box-shadow .12s, filter .2s;
+  }
+  .dc-btn svg{width:20px;height:20px;fill:#fff;flex:none}
+  .dc-btn:hover{filter:brightness(1.1);box-shadow:0 4px 0 #2c3494, 0 10px 26px rgba(88,101,242,.5)}
+  .dc-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #2c3494}
+  .dc-card{
+    display:flex;align-items:center;gap:14px;
+    background:var(--panel);border:1px solid var(--border);border-radius:6px;
+    padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+  .dc-card img{width:46px;height:46px;border-radius:50%;border:2px solid #5865F2;object-fit:cover;background:#5865F2}
+  .dc-info{display:flex;flex-direction:column;gap:2px}
+  .dc-name{font-family:'Russo One',sans-serif;font-size:14px;color:#f0eeda}
+  .dc-sub{font-family:'Cousine',monospace;font-size:11px;color:var(--olive);letter-spacing:1px}
+  .dc-out{
+    font-family:'Cousine',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--sand);background:transparent;border:1px solid var(--border);
+    border-radius:3px;padding:7px 12px;cursor:pointer;margin-left:6px;transition:all .2s;
+  }
+  .dc-out:hover{border-color:var(--danger);color:var(--danger)}
+  input.tag-filled{border-color:var(--olive-bright) !important;box-shadow:0 0 0 1px var(--olive-bright) inset}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="crest">✚</div>
+  <h1>Воинская часть <span>№12132</span></h1>
+  <div class="subtitle">МЕДИЦИНСКАЯ РОТА • ЕДИНАЯ СЛУЖЕБНАЯ ФОРМА</div>
+  <div class="stamp-line"><span>СЕКРЕТНО • ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ</span></div>
+
+  <div class="discord-auth" id="discordAuth">
+    <button type="button" class="dc-btn" id="dcLoginBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0c-.164-.394-.406-.874-.617-1.249a.077.077 0 0 0-.079-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.418 0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.418 0 1.334-.947 2.419-2.157 2.419z"/></svg>
+      Войти через Discord
+    </button>
+    <div class="dc-card" id="dcCard" style="display:none">
+      <img id="dcAvatar" alt="аватар">
+      <div class="dc-info">
+        <span class="dc-name" id="dcName"></span>
+        <span class="dc-sub" id="dcId"></span>
+      </div>
+      <button type="button" class="dc-out" id="dcLogout">выйти</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="tabApplication">Заявка на службу</div>
+    <div class="tab" data-tab="tabReport">Отчёт на повышение</div>
+    <div class="tab" data-tab="tabTraining">Запросы на обучение</div>
+  </div>
+
+  <!-- ================= ВКЛАДКА: ЗАЯВКА ================= -->
+  <div class="tabpane active" id="tabApplication">
+  <form id="form">
+
+    <div class="panel">
+      <h2><span class="num">1</span> Данные бойца</h2>
+      <div class="grid">
+        <div class="full">
+          <label>Фамилия и имя *</label>
+          <input type="text" id="fio" placeholder="Иван Иванов" maxlength="60">
+        </div>
+        <div>
+          <label>Номер удостоверения *</label>
+          <input type="text" id="docNum" placeholder="NNN - NNN" maxlength="20">
+        </div>
+        <div>
+          <label>Дата подачи</label>
+          <input type="text" id="date" readonly>
+        </div>
+        <div class="full">
+          <label>Ссылка на скриншот служебного удостоверения *</label>
+          <input type="url" id="docUrl" placeholder="https://..." maxlength="500">
+          <div class="hint">Загрузите скриншот на Imgur / Discord-канал и вставьте прямую ссылку</div>
+        </div>
+        <div class="full">
+          <label>Подпись *</label>
+          <input type="text" id="sign" placeholder="Иванов" maxlength="40">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">2</span> ООС составляющая</h2>
+      <div class="grid">
+        <div>
+          <label>Ваш возраст *</label>
+          <input type="number" id="age" placeholder="N" min="1" max="99">
+        </div>
+        <div>
+          <label>Опыт в дисциплинарных отделах (0–10) *</label>
+          <input type="number" id="disc" placeholder="N/10" min="0" max="10" step="0.5">
+        </div>
+        <div class="full">
+          <label>Если в иных проектах — укажите где (необязательно)</label>
+          <input type="text" id="discInfo" placeholder="Название проекта" maxlength="100">
+        </div>
+        <div class="full">
+          <label>Знание правил сервера, поставок и ПГО (0–10) *</label>
+          <input type="number" id="rules" placeholder="N/10" min="0" max="10" step="0.5">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">3</span> Обязательство</h2>
+      <div class="oath">
+        «Я, <b id="pFio">Иван Иванов</b>, желаю продолжить службу в подразделении <b>Медицинская Рота</b>.
+        Обязуюсь пройти систему подготовки в установленное время, в полной мере изучить законодательство
+        и уставную документацию. Понимаю, что за несоответствие моральным и деловым качествам, а также за
+        ненадлежащую подготовку, могу быть переведен из подразделения медицинской роты.»
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="agree">
+        <span>Подтверждаю принятие обязательства и ознакомление с условиями службы в <b>Медицинской Роте</b></span>
+      </label>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">4</span> Предпросмотр заявки</h2>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <div class="submit-zone btn-row">
+      <button type="submit" id="btn">Подать заявку ▸</button>
+    </div>
+    <div class="status" id="status"></div>
+
+  </form>
+  </div>
+
+  <!-- ================= ВКЛАДКА: ОТЧЁТ НА ПОВЫШЕНИЕ ================= -->
+  <div class="tabpane" id="tabReport">
+  <form id="rForm">
+
+    <div class="panel">
+      <h2><span class="num">1</span> Основные данные</h2>
+      <div class="grid">
+        <div>
+          <label>Фамилия Имя *</label>
+          <input type="text" id="rFio" placeholder="Иван Иванов" maxlength="60">
+        </div>
+        <div>
+          <label>Статик</label>
+          <input type="text" id="rStatic" placeholder="например: 12345" maxlength="30">
+        </div>
+        <div>
+          <label>Звание, на которое повышаетесь *</label>
+          <select id="rRank">
+            <option>Сержант</option>
+            <option>Старший сержант</option>
+            <option>Старшина</option>
+            <option>Прапорщик</option>
+            <option>Старший прапорщик</option>
+            <option>Младший лейтенант</option>
+            <option>Лейтенант</option>
+            <option>Старший лейтенант</option>
+            <option>Капитан</option>
+          </select>
+        </div>
+        <div>
+          <label>Дата</label>
+          <input type="text" id="rDate" readonly>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">2</span> Выполненные задания</h2>
+      <div id="tasksBox"></div>
+      <button type="button" class="add-task" id="addTask">＋ Добавить задание</button>
+      <div class="hint" style="margin-top:8px">Каждому заданию — не меньше одной ссылки на доказательство. Ссылки можно вставлять столбиком в поле «Доказательства» — каждая с новой строки.</div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">3</span> Баллы</h2>
+      <div class="grid">
+        <div>
+          <label>Перенесено из прошлого отчёта</label>
+          <input type="text" id="rCarried" placeholder="0">
+        </div>
+        <div>
+          <label>Ссылка на предыдущий отчёт</label>
+          <input type="url" id="rPrevLink" placeholder="https://...">
+        </div>
+        <div>
+          <label>Нужно для повышения *</label>
+          <input type="text" id="rNeed" placeholder="0">
+        </div>
+        <div class="full summary good" id="rSummary">
+          Итого: <span class="val" id="sumTotal">0 баллов</span> &nbsp;·&nbsp; Остаток: <span class="val" id="sumOst">0 баллов</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">4</span> Замена задания — ЗАМЕНИЛ, СОГЛАСНО (├「💊」ic-запрос-обучения)</h2>
+      <div class="grid">
+        <div>
+          <label>№ задания</label>
+          <input type="text" id="rReplNum" placeholder="N">
+        </div>
+        <div>
+          <label>Баллы за замену</label>
+          <input type="text" id="rReplBall" placeholder="0">
+        </div>
+        <div class="full">
+          <label>Задание, на которое заменили</label>
+          <input type="text" id="rReplName" placeholder="Название нового задания" maxlength="200">
+        </div>
+        <div class="full">
+          <label>Ссылка на сообщение из канала</label>
+          <input type="url" id="rReplChannel" placeholder="https://discord.com/channels/...">
+        </div>
+        <div class="full">
+          <label>Ссылка на доказательство</label>
+          <input type="url" id="rReplLink" placeholder="https://...">
+        </div>
+      </div>
+      <div class="hint">Замена считается заполненной, если указан хотя бы один её пункт — тогда её включат в отчёт и пересчёт баллов.</div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">5</span> Предпросмотр отчёта</h2>
+      <div class="preview" id="rPreview"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="main" id="rBtn">📨 Отправить в Discord</button>
+      <button type="button" class="secondary" id="rCopy">📋 Скопировать</button>
+      <button type="button" class="mini" id="rClear">🧹 Очистить</button>
+    </div>
+    <div class="status" id="rStatus"></div>
+
+  </form>
+  </div>
+
+
+  <!-- ================= ВКЛАДКА: ЗАПРОСЫ НА ОБУЧЕНИЕ ================= -->
+  <div class="tabpane" id="tabTraining">
+  <form id="tForm">
+
+    <div class="panel">
+      <h2><span class="num">1</span> Тип запроса</h2>
+      <div class="chips">
+        <button type="button" class="chip active" data-type="intro">📖 Вводная лекция</button>
+        <button type="button" class="chip" data-type="vvk">🩺 Лекция по ВВК</button>
+        <button type="button" class="chip" data-type="exam">🥋 Экзамен по задержанию</button>
+        <button type="button" class="chip" data-type="replace">🔄 Замена критерия</button>
+        <button type="button" class="chip" data-type="roles">🎖 Выдача ролей</button>
+      </div>
+    </div>
+
+    <div class="notice">
+      <div class="nt-title">📌 Примечание по заменам</div>
+      • В данный момент <b>ВВК не заменяем</b>!<br>
+      • Вечернюю поверку <b>[50]</b> меняем минимум на <b>75 баллов</b>!<br>
+      • Любые другие задания меняем только если количество баллов больше — например: замена 1 поставки [30] на 4 медицинских заключения [40].<br>
+      • <b><span id="replNoteMax">Максимум 2 замены на одно повышение (третья — только для инструкторов).</span></b> Одобренный запрос замены (с галочкой СС) прикладываете к рапорту на повышение!
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">2</span> Данные запроса</h2>
+      <div class="grid">
+
+        <div class="full" id="fTagWrap">
+          <label>Ваш тэг *</label>
+          <input type="text" id="tTag" placeholder="&lt;@123456789012345678&gt;" maxlength="100">
+          <div class="hint">Лучше вставить Discord-тег &lt;@ID&gt; — тогда вас точно упомянут</div>
+        </div>
+
+        <div class="full" id="fTimeWrap">
+          <label>Удобное время *</label>
+          <input type="text" id="tTime" placeholder="например: сегодня в 19:00 МСК" maxlength="120">
+        </div>
+
+        <div class="full trf" data-for="replace" style="display:none">
+          <label>Являетесь ли вы инструктором? *</label>
+          <div class="pillrow">
+            <label class="pill"><input type="radio" name="tInstr" value="Да" checked><span>Да</span></label>
+            <label class="pill"><input type="radio" name="tInstr" value="Нет"><span>Нет</span></label>
+          </div>
+        </div>
+
+        <div class="trf" data-for="replace" style="display:none">
+          <label>Замена по счёту *</label>
+          <select id="tReplCount"><option>первая</option><option>вторая</option><option id="optThird" disabled>третья</option></select>
+          <div class="hint" id="replCountHint">Третья замена доступна только инструкторам</div>
+        </div>
+
+        <div class="full trf" data-for="replace" style="display:none">
+          <label>Какой критерий заменяете *</label>
+          <input type="text" id="tReplFrom" list="critList" placeholder="например: Вечерняя поверка [50]" maxlength="200">
+          <datalist id="critList">
+            <option value="Вечерняя поверка [50]">
+            <option value="1 поставка [30]">
+            <option value="Поставки в количестве 3 [90]">
+            <option value="4 медицинских заключения [40]">
+          </datalist>
+        </div>
+
+        <div class="full trf" data-for="replace" style="display:none">
+          <label>На что заменяете *</label>
+          <input type="text" id="tReplTo" placeholder="например: 4 медицинских заключения [40]" maxlength="200">
+          <div class="hint">Укажите количество баллов в квадратных скобках — форма проверит, что замена выгоднее</div>
+        </div>
+
+        <div class="full trf" data-for="roles" style="display:none">
+          <label>Тег бойца, которому выдать/сменить роли *</label>
+          <input type="text" id="tRoleTag" placeholder="&lt;@123456789012345678&gt;" maxlength="100">
+        </div>
+
+        <div class="full trf" data-for="roles" style="display:none">
+          <label>Звание, на которое повысили / вновь принятых *</label>
+          <select id="tRoleRank">
+            <option>Вновь принятый</option>
+            <option>Сержант</option>
+            <option>Старший сержант</option>
+            <option>Старшина</option>
+            <option>Прапорщик</option>
+            <option>Старший прапорщик</option>
+            <option>Младший лейтенант</option>
+            <option>Лейтенант</option>
+            <option>Старший лейтенант</option>
+            <option>Капитан</option>
+          </select>
+        </div>
+
+      </div>
+      <div class="roles-line" id="tRolesLine"></div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">3</span> Предпросмотр запроса</h2>
+      <div class="preview" id="tPreview"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="main" id="tBtn">📨 Отправить запрос</button>
+      <button type="button" class="secondary" id="tCopy">📋 Скопировать</button>
+      <button type="button" class="mini" id="tClear">🧹 Очистить</button>
+    </div>
+    <div class="status" id="tStatus"></div>
+
+  </form>
+  </div>
+
+  <div class="footer">ВОЙСКОВАЯ ЧАСТЬ №12132 • МЕДИЦИНСКАЯ РОТА • ФОРМЫ № МР-01 / МР-02 / МР-03</div>
+</div>
+
+<script>
+/* ================= НАСТРОЙКИ ================= */
+const WEBHOOK_REPORT = "https://discord.com/api/webhooks/1587470984007647283/Q0xQ5-7FFMzViCjaVTPej7itAfPuD8W7r0F_Qyv8kx0eLKUDVQRqhmyvbm2URZB-qpr_";
+const WEBHOOK_APP    = "https://discord.com/api/webhooks/1587470526975180924/RT7NM7uBgTGNaq_Lvyfnk1fVEjA6FJTrtSdQeHRinkPD_bdyDh6gj3eIJnAVgu8BxSSm";
+const ROLES = "<@&1379000882535862303> <@&1379001898958323784> <@&1409229353400664146>";
+const PART = "Воинская часть №12132";
+const CHANNEL = "├「💊」ic-запрос-обучения";
+
+/* ================= ВКЛАДКИ ================= */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= ДАТЫ ================= */
+function today(){
+  const d = new Date();
+  return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
+}
+document.getElementById('date').value = today();
+document.getElementById('rDate').value = today();
+
+/* ================= ЗАЯВКА (как раньше) ================= */
+const elv = id => document.getElementById(id).value.trim();
+
+function buildText(){
+  const fio = elv('fio'), sign = elv('sign') || fio.split(' ').pop();
+  const disc = elv('discInfo') ? `${elv('disc')} (${elv('discInfo')})` : elv('disc');
+  return [
+    PART,
+    ROLES,
+    '',
+    `Я, ${fio}, желаю продолжить службу в подразделении Медицинская Рота. Обязуюсь пройти систему подготовки в установленное время, в полной мере изучить законодательство и уставную документацию. Понимаю, что за несоответствие моральным и деловым качествам, а также за ненадлежащую подготовку, могу быть переведен из подразделения медицинской роты.`,
+    '',
+    `К обращению прилагаю служебное удостоверение: ${elv('docUrl')}`,
+    `Номер моего удостоверения: ${elv('docNum')}`,
+    '',
+    `Дата: ${elv('date')}`,
+    `Подпись: ${sign}`,
+    '',
+    'ООС составляющая:',
+    '',
+    `Ваш возраст: ${elv('age')} лет`,
+    `Опыт пребывания в дисциплинарных отделах(если иные проекты, указать): ${disc}/10`,
+    `Знание основных правил сервера, правил поставок и ПГО: ${elv('rules')}/10`
+  ].join('\n');
+}
+
+function refreshApp(){
+  const t = buildText();
+  document.getElementById('preview').innerHTML =
+    t.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+     .replace(/&lt;@&amp;(\d+)&gt;/g,'&lt;<span class="tag">@роль</span>&gt;');
+  document.getElementById('pFio').textContent = elv('fio') || 'Иван Иванов';
+}
+document.getElementById('form').addEventListener('input', refreshApp);
+refreshApp();
+
+document.getElementById('form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const st = document.getElementById('status');
+  const btn = document.getElementById('btn');
+  const req = [['fio','ФИО'],['docNum','Номер удостоверения'],['docUrl','Ссылка на удостоверение'],
+               ['age','Возраст'],['disc','Опыт в дисциплинарных отделах'],['rules','Знание правил']];
+  for(const [id,name] of req){
+    if(!elv(id)){
+      st.className='status err';
+      st.textContent = '⚠ Поле «'+name+'» не заполнено — заявка не принята.';
+      return;
+    }
+  }
+  if(!elv('docUrl').startsWith('http')){
+    st.className='status err';
+    st.textContent='⚠ Ссылка на удостоверение должна начинаться с http:// или https://';
+    return;
+  }
+  if(!document.getElementById('agree').checked){
+    st.className='status err';
+    st.textContent='⚠ Подтвердите принятие обязательства — без этого заявка не отправляется.';
+    return;
+  }
+  btn.disabled = true;
+  st.className='status'; st.textContent='▸ Передача данных в штаб...';
+  const payload = {
+    content: ROLES + '\n**ЗАЯВКА В МЕДИЦИНСКУЮ РОТУ — В/Ч №12132**',
+    allowed_mentions: { parse: ['roles'] },
+    embeds: [{
+      title: '✚ ЗАЯВКА В МЕДИЦИНСКУЮ РОТУ',
+      color: 0x8a9a5b,
+      description: buildText(),
+      footer: { text: 'Воинская часть №12132 • Медицинская Рота • Форма № МР-01' },
+      timestamp: new Date().toISOString()
+    }]
+  };
+  try{
+    const r = await fetch(WEBHOOK_APP, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(r.ok){
+      st.className='status ok';
+      st.textContent='✔ Заявка принята и отправлена в штаб. Ожидайте рассмотрения.';
+      btn.textContent='Заявка отправлена ✔';
+    }else{
+      st.className='status err';
+      st.textContent='✖ Ошибка отправки (код ' + r.status + '). Проверьте вебхук и повторите попытку.';
+      btn.disabled=false;
+    }
+  }catch(err){
+    st.className='status err';
+    st.textContent='✖ Нет соединения с сервером. Проверьте интернет и повторите попытку.';
+    btn.disabled=false;
+  }
+});
+
+/* ================= ОТЧЁТ: ДИНАМИЧЕСКИЕ ЗАДАНИЯ ================= */
+const tasksBox = document.getElementById('tasksBox');
+
+function renumber(){
+  tasksBox.querySelectorAll('.task').forEach((t,i)=>{
+    t.querySelector('.task-num').textContent = (i+1);
+  });
+}
+
+function addTask(){
+  const div = document.createElement('div');
+  div.className = 'task';
+  div.innerHTML = `
+    <div class="task-head">
+      <span class="task-num">1</span>
+      <span class="tn-title">Задание</span>
+      <button type="button" class="task-del" title="Удалить задание">✖ Удалить</button>
+    </div>
+    <div class="row2" style="margin-bottom:10px">
+      <div>
+        <label>Баллы</label>
+        <input type="text" class="t-balls" placeholder="0">
+      </div>
+      <div>
+        <label>Название задания</label>
+        <input type="text" class="t-name" placeholder="Что выполнено" maxlength="300">
+      </div>
+    </div>
+    <label>Доказательства — ссылки (каждая с новой строки, можно сколько угодно)</label>
+    <textarea class="t-links" placeholder="https://discord.com/channels/...
+https://imgur.com/...
+https://..."></textarea>`;
+  div.querySelector('.task-del').addEventListener('click', ()=>{
+    div.remove(); renumber(); updateSummary(); refreshReport();
+  });
+  tasksBox.appendChild(div);
+  renumber();
+}
+
+document.getElementById('addTask').addEventListener('click', addTask);
+addTask(); addTask(); addTask(); // стартовые 3 строки
+
+function getTasks(){
+  const out = [];
+  tasksBox.querySelectorAll('.task').forEach(t=>{
+    const name = t.querySelector('.t-name').value.trim();
+    if(!name) return;
+    const links = t.querySelector('.t-links').value
+      .split('\n').map(s=>s.trim()).filter(s=>s !== '');
+    out.push({name, balls: toNum(t.querySelector('.t-balls').value), links});
+  });
+  return out;
+}
+
+function replAny(){
+  return ['rReplNum','rReplChannel','rReplName','rReplLink'].some(id=>elv(id) !== '');
+}
+
+function toNum(s){
+  s = s.trim().replace(',', '.');
+  return /^\d+(\.\d+)?$/.test(s) ? parseFloat(s) : 0;
+}
+
+function fmtNum(x){
+  x = Math.round(x*100)/100;
+  return Number.isInteger(x) ? String(x) : String(x);
+}
+
+function plural(n){
+  n = Math.abs(Math.round(n));
+  const m10 = n%10, m100 = n%100;
+  if(m10 === 1 && m100 !== 11) return 'балл';
+  if(m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) return 'балла';
+  return 'баллов';
+}
+
+function totals(){
+  let total = toNum(elv('rCarried'));
+  getTasks().forEach(t=>total += t.balls);
+  if(replAny()) total += toNum(elv('rReplBall'));
+  const need = toNum(elv('rNeed'));
+  return {total, carried: toNum(elv('rCarried')), need, ost: total - need};
+}
+
+function updateSummary(){
+  const t = totals();
+  document.getElementById('sumTotal').textContent = fmtNum(t.total)+' '+plural(t.total);
+  const box = document.getElementById('rSummary');
+  if(t.ost >= 0){
+    box.classList.remove('bad'); box.classList.add('good');
+    document.getElementById('sumOst').textContent = 'Остаток: '+fmtNum(t.ost)+' '+plural(t.ost);
+    box.lastChild.textContent = ' Остаток: '+fmtNum(t.ost)+' '+plural(t.ost);
+    // перезапишем целиком для надёжности
+    box.innerHTML = 'Итого: <span class="val">'+fmtNum(t.total)+' '+plural(t.total)+'</span> &nbsp;·&nbsp; Остаток: <span class="val">'+fmtNum(t.ost)+' '+plural(t.ost)+'</span>';
+  }else{
+    box.classList.remove('good'); box.classList.add('bad');
+    box.innerHTML = 'Итого: <span class="val">'+fmtNum(t.total)+' '+plural(t.total)+'</span> &nbsp;·&nbsp; Не хватает: <span class="val">'+fmtNum(-t.ost)+' '+plural(-t.ost)+'</span>';
+  }
+}
+
+/* автоподпись: первое слово из ФИО, но если пользователь вписал свою — не трогаем */
+let signTouched = false, suppressSign = false;
+document.getElementById('rFio').addEventListener('input', ()=>{
+  if(signTouched) return;
+  const w = elv('rFio').split(' ').filter(Boolean);
+  if(w.length > 0){
+    suppressSign = true;
+    document.getElementById('rSign').value = w[0];
+    suppressSign = false;
+  }
+  refreshReport();
+});
+
+/* отдельное поле подписи в отчёте — добавим его в основные данные динамически нельзя, поэтому здесь статически */
+</script>
+
+<script>
+/* подпись и события отчёта */
+const rForm = document.getElementById('rForm');
+rForm.querySelector('.btn-row').insertAdjacentHTML('beforebegin', '<div class="panel"><h2><span class="num">6</span> Отправка</h2><div class="grid"><div><label>Подпись *</label><input type="text" id="rSign" placeholder="Иванов" maxlength="40"></div></div></div>');
+
+document.getElementById('rSign').addEventListener('input', ()=>{
+  if(suppressSign) return;
+  signTouched = true;
+  refreshReport();
+});
+
+function buildReport(){
+  const t = totals();
+  const tasks = getTasks();
+  const fio = elv('rFio'), statik = elv('rStatic');
+  const lines = [];
+  lines.push(PART);
+  lines.push('');
+  lines.push('От: ' + fio + (statik !== '' ? ' | ' + statik : ''));
+  lines.push('Звание на которое повышаетесь: ' + document.getElementById('rRank').value);
+  lines.push('');
+  tasks.forEach((task, i)=>{
+    let line = (i+1) + '. ' + task.name + ' [' + fmtNum(task.balls) + ']';
+    lines.push(line);
+    if(task.links.length > 0){
+      task.links.forEach(l=>lines.push('   - ' + l));
+    }
+  });
+  if(replAny()){
+    lines.push('');
+    lines.push('🔄 ЗАМЕНИЛ, СОГЛАСНО (Ссылка на сообщение из канала ' + CHANNEL + ' — ' + elv('rReplChannel') + ')');
+    lines.push('Задание №' + elv('rReplNum') + ' заменено на: ' + elv('rReplName') + ' [' + fmtNum(toNum(elv('rReplBall'))) + '] - ' + elv('rReplLink'));
+  }
+  lines.push('');
+  lines.push('Итого: ' + fmtNum(t.total) + ' ' + plural(t.total) + '.');
+  const prev = elv('rPrevLink');
+  let carriedLine = 'Баллы, перенесённые из предыдущего отчёта: ' + fmtNum(t.carried) + ' ' + plural(t.carried);
+  if(prev !== '') carriedLine += ' — ' + prev;
+  lines.push(carriedLine);
+  lines.push('Для повышения: ' + fmtNum(t.need) + ' ' + plural(t.need) + '.');
+  if(t.ost >= 0)
+    lines.push('Остаток: ' + fmtNum(t.ost) + ' ' + plural(t.ost) + '.');
+  else
+    lines.push('Остаток: 0 баллов. (Не хватает: ' + fmtNum(-t.ost) + ' ' + plural(-t.ost) + ')');
+  lines.push('');
+  lines.push('Дата: ' + elv('rDate'));
+  lines.push('Подпись: ' + elv('rSign'));
+  return lines.join('\n');
+}
+
+function refreshReport(){
+  const t = buildReport();
+  document.getElementById('rPreview').innerHTML =
+    t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+}
+rForm.addEventListener('input', ()=>{ updateSummary(); refreshReport(); });
+updateSummary(); refreshReport();
+
+/* очистка */
+document.getElementById('rClear').addEventListener('click', ()=>{
+  signTouched = false;
+  tasksBox.innerHTML = '';
+  addTask(); addTask(); addTask();
+  ['rCarried','rPrevLink','rNeed','rFio','rStatic','rSign','rReplNum','rReplBall','rReplName','rReplChannel','rReplLink']
+    .forEach(id=>document.getElementById(id).value = '');
+  document.getElementById('rRank').selectedIndex = 0;
+  document.getElementById('rDate').value = today();
+  updateSummary(); refreshReport();
+  const st = document.getElementById('rStatus');
+  st.className='status'; st.textContent='Форма очищена.';
+});
+
+/* копирование */
+document.getElementById('rCopy').addEventListener('click', async ()=>{
+  const text = buildReport();
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const st = document.getElementById('rStatus');
+  st.className='status ok'; st.textContent='📋 Текст отчёта скопирован в буфер обмена';
+});
+
+/* отправка отчёта */
+rForm.addEventListener('submit', async function(e){
+  e.preventDefault();
+  const st = document.getElementById('rStatus');
+  const btn = document.getElementById('rBtn');
+
+  if(elv('rFio') === '')
+    return (st.className='status err', st.textContent='❌ Укажите фамилию и имя');
+  if(elv('rSign') === '')
+    return (st.className='status err', st.textContent='❌ Укажите подпись');
+
+  const tasks = getTasks();
+  if(tasks.length === 0)
+    return (st.className='status err', st.textContent='❌ Добавьте хотя бы одно задание');
+  for(const task of tasks){
+    if(task.links.length === 0)
+      return (st.className='status err', st.textContent='❌ К заданию «'+task.name+'» нужна хотя бы одна ссылка на доказательство');
+  }
+  if(replAny()){
+    const num = elv('rReplNum');
+    if(num === '' || !/^\d+$/.test(num) || parseInt(num) < 1 || parseInt(num) > tasks.length)
+      return (st.className='status err', st.textContent='❌ В замене укажите номер задания (от 1 до '+tasks.length+')');
+    if(elv('rReplChannel') === '')
+      return (st.className='status err', st.textContent='❌ В замене нужна ссылка на сообщение из канала');
+    if(elv('rReplName') === '')
+      return (st.className='status err', st.textContent='❌ В замене укажите задание, на которое заменили');
+    if(elv('rReplLink') === '')
+      return (st.className='status err', st.textContent='❌ В замене нужна ссылка на доказательство');
+  }
+
+  const t = totals();
+  const ok = t.ost >= 0;
+  const c = ok ? 5763719 : 16424026;
+
+  btn.disabled = true;
+  st.className='status'; st.textContent='⏳ Отправляю...';
+
+  let desc = buildReport();
+  if(desc.length > 3800) desc = desc.slice(0, 3800);
+
+  const payload = {
+    content: ROLES + ' ⚕ Отчёт на повышение — Медицинская Рота',
+    allowed_mentions: { parse: ['users','roles'] },
+    embeds: [{
+      title: PART + ' — Отчёт на повышение',
+      description: desc,
+      color: c,
+      footer: { text: 'Медицинская Рота · балловая система' },
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  try{
+    const r = await fetch(WEBHOOK_REPORT, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(r.ok){
+      st.className='status ok';
+      st.textContent = ok ? '✅ Отчёт успешно отправлен в канал' : '⚠ Отчёт отправлен, но баллов не хватает для повышения';
+      btn.disabled = false;
+    }else{
+      st.className='status err';
+      st.textContent='❌ Ошибка HTTP ' + r.status + '. Проверьте вебхук и повторите попытку.';
+      btn.disabled = false;
+    }
+  }catch(err){
+    st.className='status err';
+    st.textContent='✖ Нет соединения с сервером. Проверьте интернет и повторите попытку.';
+    btn.disabled = false;
+  }
+});
+</script>
+
+<script>
+/* ================= ЗАПРОСЫ НА ОБУЧЕНИЕ ================= */
+const WEBHOOK_TRAINING = "https://discord.com/api/webhooks/1587471134763520071/U72f53g4t9FHN4Co6isu98lZDvjlRqfPRD9OXlQqnhR6DE4FHM9j4HIxkm6dAwVWnCfo";   /* отдельный канал: ic-запрос-обучения */
+
+/* Роли. Для «Санитар-инструктор» и «Старший ординатор» вставьте ID роли
+   в формате "<@&1234567890123456789>" — пока там пусто, будет простое имя. */
+const ROLE_MR   = "<@&1409229353400664146>";   /* Медицинская Рота          */
+const ROLE_CMD  = "<@&1379000882535862303>";   /* Командир МР               */
+const ROLE_DEP  = "<@&1379001898958323784>";   /* Зам. Командира МР         */
+const ROLE_SANI = "";                          /* ← ID роли Санитар-инструктор */
+const ROLE_ORD  = "";                          /* ← ID роли Старший ординатор  */
+
+const TRAIN_TYPES = {
+  intro:   {name: 'Вводная лекция',
+            roles: [['@Медицинская Рота', ROLE_MR]]},
+  vvk:     {name: 'Лекция по проведению ВВК',
+            roles: [['@Санитар-инструктор', ROLE_SANI], ['@Командир МР', ROLE_CMD], ['@Зам. Командира МР', ROLE_DEP]]},
+  exam:    {name: 'Сдать экзамен по задержанию',
+            roles: [['@Командир МР', ROLE_CMD], ['@Зам. Командира МР', ROLE_DEP], ['@Старший ординатор', ROLE_ORD]]},
+  replace: {name: 'Замена обязательного критерия на повышение',
+            roles: [['@Командир МР', ROLE_CMD], ['@Зам. Командира МР', ROLE_DEP]]},
+  roles:   {name: 'Выдача ролей (для Инструкторов)',
+            roles: [['@Командир МР', ROLE_CMD], ['@Зам. Командира МР', ROLE_DEP]]}
+};
+
+let trainType = 'intro';
+
+function rolesLine(){
+  return TRAIN_TYPES[trainType].roles.map(p => p[1] !== '' ? p[1] : p[0]).join(' ');
+}
+
+function instrVal(){
+  const r = document.querySelector('input[name="tInstr"]:checked');
+  return r ? r.value : 'Да';
+}
+
+function isInstr(){ return instrVal() === 'Да'; }
+
+function syncReplCount(){
+  const sel = document.getElementById('tReplCount');
+  const optThird = document.getElementById('optThird');
+  const hint = document.getElementById('replCountHint');
+  const note = document.getElementById('replNoteMax');
+  optThird.disabled = !isInstr();
+  if(!isInstr() && sel.value === 'третья'){ sel.value = 'первая'; }
+  if(hint){ hint.textContent = isInstr()
+    ? 'Инструктор: третья замена доступна'
+    : 'Третья замена доступна только инструкторам'; }
+  if(note){ note.textContent = isInstr()
+    ? 'Максимум 3 замены на одно повышение (инструктор).'
+    : 'Максимум 2 замены на одно повышение (третья — только для инструкторов).'; }
+}
+document.querySelectorAll('input[name="tInstr"]').forEach(r => r.addEventListener('change', syncReplCount));
+
+function applyTrainType(){
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.type === trainType));
+  document.querySelectorAll('.trf').forEach(el => el.style.display = (el.dataset.for === trainType) ? '' : 'none');
+  document.getElementById('fTagWrap').style.display  = trainType === 'roles' ? 'none' : '';
+  document.getElementById('fTimeWrap').style.display = (trainType === 'replace' || trainType === 'roles') ? 'none' : '';
+  document.getElementById('tRolesLine').innerHTML =
+    'Упоминания в запросе: <b>' + rolesLine().replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</b>';
+}
+
+document.querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', () => {
+    trainType = c.dataset.type;
+    applyTrainType();
+    refreshTrain();
+  });
+});
+
+function buildTrain(){
+  const lines = [];
+  const rl = rolesLine();
+  if(trainType === 'intro'){
+    lines.push('1. Ваш тэг: ' + elv('tTag'));
+    lines.push('2. Вводная лекция');
+    lines.push('3. Удобное время: ' + elv('tTime'));
+    lines.push('4. ' + rl);
+  } else if(trainType === 'vvk'){
+    lines.push('1. Ваш тэг: ' + elv('tTag'));
+    lines.push('2. Лекция по проведению ВВК');
+    lines.push('3. Удобное время: ' + elv('tTime'));
+    lines.push('4. ' + rl);
+  } else if(trainType === 'exam'){
+    lines.push('1. Ваш тэг: ' + elv('tTag'));
+    lines.push('2. Сдать экзамен по задержанию');
+    lines.push('3. Удобное время: ' + elv('tTime'));
+    lines.push('4. ' + rl);
+  } else if(trainType === 'replace'){
+    lines.push('1. ' + elv('tTag') + '. Являетесь ли вы инструктором? ' + instrVal());
+    lines.push('2. ' + elv('tReplFrom') + ' — ' + elv('tReplCount') + ' замена');
+    lines.push('3. ' + elv('tReplTo'));
+    lines.push('4. ' + rl);
+  } else {
+    lines.push('1. Тег кому необходимо выдать/поменять роли: ' + elv('tRoleTag'));
+    lines.push('2. Звание, на которое повысили/вновь принятых: ' + document.getElementById('tRoleRank').value);
+    lines.push('3. ' + rl);
+  }
+  lines.push('');
+  lines.push('Дата: ' + today());
+  return lines.join('\n');
+}
+
+function refreshTrain(){
+  const t = buildTrain();
+  document.getElementById('tPreview').innerHTML =
+    t.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+     .replace(/&lt;@&amp;(\d+)&gt;/g,'<span class="tag">@роль</span>')
+     .replace(/&lt;@(\d+)&gt;/g,'<span class="tag">@боец</span>');
+}
+
+const tForm = document.getElementById('tForm');
+tForm.addEventListener('input', refreshTrain);
+tForm.addEventListener('change', refreshTrain);
+applyTrainType();
+syncReplCount();
+refreshTrain();
+
+/* очистка */
+document.getElementById('tClear').addEventListener('click', () => {
+  ['tTag','tTime','tReplFrom','tReplTo','tRoleTag'].forEach(id => document.getElementById(id).value = '');
+  document.querySelector('input[name="tInstr"][value="Да"]').checked = true;
+  document.getElementById('tReplCount').selectedIndex = 0;
+  syncReplCount();
+  document.getElementById('tRoleRank').selectedIndex = 0;
+  trainType = 'intro';
+  applyTrainType();
+  refreshTrain();
+  const st = document.getElementById('tStatus');
+  st.className = 'status'; st.textContent = 'Форма очищена.';
+});
+
+/* копирование */
+document.getElementById('tCopy').addEventListener('click', async () => {
+  const text = buildTrain();
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  const st = document.getElementById('tStatus');
+  st.className = 'status ok'; st.textContent = '📋 Текст запроса скопирован в буфер обмена';
+});
+
+/* отправка */
+tForm.addEventListener('submit', async function(e){
+  e.preventDefault();
+  const st = document.getElementById('tStatus');
+  const btn = document.getElementById('tBtn');
+
+  if(trainType === 'roles'){
+    if(elv('tRoleTag') === '')
+      return (st.className = 'status err', st.textContent = '❌ Укажите тег бойца, которому выдать/сменить роли');
+  } else {
+    if(elv('tTag') === '')
+      return (st.className = 'status err', st.textContent = '❌ Укажите ваш тэг');
+    if(trainType === 'replace'){
+      if(elv('tReplFrom') === '')
+        return (st.className = 'status err', st.textContent = '❌ Укажите, какой критерий заменяете');
+      if(elv('tReplTo') === '')
+        return (st.className = 'status err', st.textContent = '❌ Укажите, на что заменяете');
+      if(/ввк/i.test(elv('tReplFrom')))
+        return (st.className = 'status err', st.textContent = '❌ В данный момент ВВК не заменяем!');
+      const bFrom = (elv('tReplFrom').match(/\[(\d+(?:\.\d+)?)\]/) || [])[1];
+      const bTo   = (elv('tReplTo').match(/\[(\d+(?:\.\d+)?)\]/)   || [])[1];
+      if(bFrom !== undefined && bTo !== undefined){
+        if(parseFloat(bTo) <= parseFloat(bFrom))
+          return (st.className = 'status err', st.textContent = '❌ Заменяем только на БОЛЬШЕЕ количество баллов (' + bFrom + ' → ' + bTo + ')');
+        if(/вечерн/i.test(elv('tReplFrom')) && parseFloat(bTo) < 75)
+          return (st.className = 'status err', st.textContent = '❌ Вечернюю поверку [50] меняем минимум на 75 баллов');
+      }
+    } else {
+      if(elv('tTime') === '')
+        return (st.className = 'status err', st.textContent = '❌ Укажите удобное время');
+    }
+  }
+
+  const tt = TRAIN_TYPES[trainType];
+  btn.disabled = true;
+  st.className = 'status'; st.textContent = '⏳ Отправляю запрос...';
+
+  const payload = {
+    content: rolesLine() + '\n📋 ЗАПРОС: ' + tt.name.toUpperCase() + ' — В/Ч №12132',
+    allowed_mentions: { parse: ['roles','users'] },
+    embeds: [{
+      title: '✚ Запрос — ' + tt.name,
+      description: buildTrain(),
+      color: 0xe0b13e,
+      footer: { text: 'Воинская часть №12132 • Медицинская Рота • Форма № МР-03' },
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  try{
+    const r = await fetch(WEBHOOK_TRAINING, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(r.ok){
+      st.className = 'status ok';
+      st.textContent = '✅ Запрос отправлен в канал ' + CHANNEL;
+      btn.disabled = false;
+    }else{
+      st.className = 'status err';
+      st.textContent = '❌ Ошибка отправки (код ' + r.status + '). Проверьте вебхук и повторите попытку.';
+      btn.disabled = false;
+    }
+  }catch(err){
+    st.className = 'status err';
+    st.textContent = '✖ Нет соединения с сервером. Проверьте интернет и повторите попытку.';
+    btn.disabled = false;
+  }
+});
+</script>
+
+<script>
+/* ================= ВХОД ЧЕРЕЗ DISCORD (OAuth) =================
+   Чтобы вход заработал, один раз настройте приложение:
+   1) откройте discord.com/developers/applications → New Application
+   2) скопируйте Application ID и вставьте ниже в DISCORD_CLIENT_ID
+   3) в приложении: OAuth2 → Redirects → добавьте полный адрес этой страницы
+   4) страница должна быть открыта по https (например, GitHub Pages) */
+const DISCORD_CLIENT_ID = "";
+const DC_STORE = 'mr12132_dc_user';
+
+function dcLogin(){
+  if(!DISCORD_CLIENT_ID){
+    alert('Вход через Discord пока не настроен:\n\n1) discord.com/developers/applications → New Application\n2) скопируйте Application ID\n3) вставьте его в файл в константу DISCORD_CLIENT_ID (в начале скрипта входа)\n4) в приложении: OAuth2 → Redirects → добавьте адрес этой страницы\n\nСтраница должна быть открыта по https (например, через GitHub Pages).');
+    return;
+  }
+  const state = Math.random().toString(36).slice(2);
+  sessionStorage.setItem('mr12132_dc_state', state);
+  location.href = 'https://discord.com/oauth2/authorize'
+    + '?client_id=' + DISCORD_CLIENT_ID
+    + '&response_type=token&scope=identify'
+    + '&redirect_uri=' + encodeURIComponent(location.origin + location.pathname)
+    + '&state=' + state;
+}
+
+function dcFillTag(user){
+  const tag = document.getElementById('tTag');
+  if(!tag || tag.value.trim() !== '') return;
+  tag.value = '<@' + user.id + '>';
+  tag.classList.add('tag-filled');
+}
+
+function dcRender(user){
+  const btn = document.getElementById('dcLoginBtn');
+  const card = document.getElementById('dcCard');
+  if(user){
+    btn.style.display = 'none';
+    card.style.display = 'flex';
+    document.getElementById('dcName').textContent = user.global_name || user.username;
+    document.getElementById('dcId').textContent = 'ID ' + user.id;
+    document.getElementById('dcAvatar').src = user.avatar
+      ? 'https://cdn.discordapp.com/avatars/' + user.id + '/' + user.avatar + '.png?size=64'
+      : 'https://cdn.discordapp.com/embed/avatars/0.png';
+    dcFillTag(user);
+  }else{
+    btn.style.display = '';
+    card.style.display = 'none';
+  }
+}
+
+(function dcInit(){
+  const params = new URLSearchParams(location.hash.slice(1));
+  const tok = params.get('access_token');
+  const st = params.get('state');
+  if(tok){
+    const saved = sessionStorage.getItem('mr12132_dc_state');
+    history.replaceState(null, '', location.pathname);
+    if(!st || !saved || st !== saved) return;
+    sessionStorage.removeItem('mr12132_dc_state');
+    fetch('https://discord.com/api/users/@me', { headers: { Authorization: 'Bearer ' + tok } })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(u => { localStorage.setItem(DC_STORE, JSON.stringify(u)); dcRender(u); })
+      .catch(() => {});
+  }else{
+    try{ dcRender(JSON.parse(localStorage.getItem(DC_STORE))); }catch(e){}
+  }
+})();
+
+document.getElementById('dcLoginBtn').addEventListener('click', dcLogin);
+document.getElementById('dcLogout').addEventListener('click', () => {
+  localStorage.removeItem(DC_STORE);
+  dcRender(null);
+});
+</script>
+</body>
+</html>
